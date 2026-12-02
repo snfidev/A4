@@ -191,6 +191,25 @@ export default function LevelMap() {
   }, [refreshShift]);
 
   useEffect(() => {
+  const faviconPath = darkMode
+    ? "/favicon-lava.png"
+    : "/favicon-tropical.png";
+
+  const links = document.querySelectorAll(
+    'link[rel="icon"], link[rel="shortcut icon"]'
+  );
+
+  links.forEach((link) => link.remove());
+
+  const link = document.createElement("link");
+  link.rel = "icon";
+  link.type = "image/x-icon";
+  link.href = faviconPath + "?v=" + Date.now();
+
+  document.head.appendChild(link);
+}, [darkMode]);
+
+  useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       if (saving || starting) return;
