@@ -1,0 +1,146 @@
+{
+  "type": "object",
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "eventType": {
+      "type": "string",
+      "enum": [
+        "shift.started",
+        "progress.saved",
+        "note.saved",
+        "shift.closed"
+      ]
+    },
+    "occurredAtUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "externalId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "shiftExternalId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "shiftId": {
+          "type": "integer"
+        },
+        "szalagvezeto": {
+          "type": "string"
+        },
+        "muszeresz": {
+          "type": "string"
+        },
+        "shiftStart": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "shiftEnd": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "closedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "hourIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        "hourNumber": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "progressKey": {
+          "type": "string",
+          "description": "Stable hourly record key: shiftExternalId:hourIndex. Use this to upsert the SharePoint row on edits."
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15000
+        },
+        "manufacturedAmount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15000
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "plannedStopReason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "plannedStopMinutes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 60
+        },
+        "unplannedStopReason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unplannedStopMinutes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 60
+        },
+        "totalManufactured": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120000
+        },
+        "totalStars": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "eventId",
+    "eventType",
+    "occurredAtUtc",
+    "data"
+  ]
+}

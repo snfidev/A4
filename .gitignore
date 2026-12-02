@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# A4 local backend data and .NET build output
+/backend/App_Data/
+/backend/bin/
+/backend/obj/
+*.db
+*.db-shm
+*.db-wal
+
+# Keep the safe environment-variable template
+!.env.example

@@ -1,6 +1,42 @@
 @backend_HostAddress = http://localhost:5010
 
-GET {{backend_HostAddress}}/weatherforecast/
+### Health check
+GET {{backend_HostAddress}}/health
 Accept: application/json
 
-###
+### Current active shift
+GET {{backend_HostAddress}}/api/shifts/active
+Accept: application/json
+
+### Start a shift
+POST {{backend_HostAddress}}/api/shifts/start
+Content-Type: application/json
+
+{
+  "szalagvezeto": "Team lead name",
+  "muszeresz": "Technician name"
+}
+
+### Recent shifts
+GET {{backend_HostAddress}}/api/shifts?limit=20
+Accept: application/json
+
+@shiftId = 1
+
+### Get one shift
+GET {{backend_HostAddress}}/api/shifts/{{shiftId}}
+Accept: application/json
+
+### Save/update hour 1
+PUT {{backend_HostAddress}}/api/shifts/{{shiftId}}/progress/0
+Content-Type: application/json
+
+{
+  "hourIndex": 0,
+  "value": 13,
+  "note": "Optional shift note"
+}
+
+### Close a shift
+POST {{backend_HostAddress}}/api/shifts/{{shiftId}}/close
+Accept: application/json
