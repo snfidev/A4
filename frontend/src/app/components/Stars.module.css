@@ -1,19 +1,4 @@
-.stars {
-  position: absolute;
-  bottom: -22px; /* sits under island */
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 4px;
-
-  pointer-events: none; /* prevents click interference */
-  z-index: 2;
-}
-
-.filled {
-  opacity: 1;
-}
-
-.empty {
-  opacity: 0.3;
-}
+.stars{position:absolute;bottom:-22px;left:50%;z-index:2;display:flex;align-items:center;gap:3px;pointer-events:none;transform:translateX(-50%);white-space:nowrap}
+.stars img{display:block;width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.32))}
+.stars .filled{opacity:1}.stars .empty{opacity:.24;filter:grayscale(.55) drop-shadow(0 2px 3px rgba(0,0,0,.2))}
+.inline{position:relative;bottom:auto;left:auto;transform:none}.inline img{width:29px;height:29px}

@@ -1,80 +1,28 @@
-.wrapper {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-
-  height: 80vh;
-  width: 60px; /* or keep dynamic via inline style */
-}
-
-/* glass tube */
+.wrapper { position: relative; flex: 0 0 auto; outline: none; }
 .glass {
   position: relative;
   width: 100%;
   height: 100%;
-  border: 4px solid rgba(255, 255, 255, 0.5);
-  border-radius: 30px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.05);
-  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.25);
+  border: 3px solid rgba(255,255,255,.66);
+  border-radius: 30px 30px 22px 22px;
+  background: linear-gradient(90deg, rgba(255,255,255,.22), rgba(255,255,255,.07) 30%, rgba(255,255,255,.15));
+  box-shadow: inset 0 0 17px rgba(0,0,0,.22), 0 12px 30px rgba(0,0,0,.18), inset 6px 0 8px rgba(255,255,255,.17);
+  backdrop-filter: blur(8px);
 }
-
-/* liquid container */
-.liquid {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: 0; /* important */
-  transform-origin: bottom;
-  background: linear-gradient(180deg, #6ec6ff, #3fa9f5);
-  transition: transform 0.8s ease;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-}
-
-/* bubbles */
-.bubble {
-  position: absolute;
-  background: rgba(255, 255, 255, 0.7);
-  border-radius: 50%;
-  animation-name: rise;
-  animation-timing-function: ease-in;
-  animation-iteration-count: infinite;
-  animation-name: rise, fadeOut;
-  animation-duration: var(--duration), var(--duration);
-}
-
-@keyframes fadeOut {
-  0% {
-    opacity: 0.7;
-  }
-  80% {
-    opacity: 0.7;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes rise {
-  0% {
-    transform: translate(0px, 100%) scale(0.6);
-    opacity: 0;
-  }
-
-  10% {
-    opacity: 1;
-  }
-
-  50% {
-    transform: translate(6px, -50%) scale(0.9);
-  }
-
-  100% {
-    transform: translate(-4px, -200%) scale(1.1);
-    opacity: 0;
-  }
-}
+.glass::before { content: ""; position: absolute; top: -8px; left: 27%; width: 46%; height: 13px; border: 2px solid rgba(255,255,255,.6); border-radius: 7px 7px 0 0; background: rgba(255,255,255,.14); }
+.glass::after { content: ""; position: absolute; inset: 8px 8px 8px 10px; border-left: 2px solid rgba(255,255,255,.35); border-radius: 22px; pointer-events: none; }
+.lavaGlass { border-color: rgba(255,211,183,.74); box-shadow: inset 0 0 17px rgba(0,0,0,.32), 0 12px 30px rgba(0,0,0,.24), inset 6px 0 8px rgba(255,213,185,.16); }
+.liquid { position: absolute; bottom: 0; width: 100%; min-height: 0; overflow: hidden; background: linear-gradient(180deg, #a9f4df, #24b5a8 60%, #087e84); transition: height 420ms cubic-bezier(.2,.75,.25,1); }
+.lavaGlass .liquid { background: linear-gradient(180deg, #ffd08c, #fb7b43 55%, #b92922); }
+.liquid::before { content: ""; position: absolute; top: -9px; left: -10%; width: 120%; height: 17px; border-radius: 50%; background: rgba(255,255,255,.28); filter: blur(4px); }
+.bubble { position: absolute; border-radius: 50%; background: rgba(255,255,255,.62); box-shadow: 0 0 6px rgba(255,255,255,.27); animation: rise 3s ease-in infinite; }
+.glassTicks { position: absolute; inset: 13px 8px; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; pointer-events: none; }
+.glassTicks span { padding: 2px 3px; color: rgba(255,255,255,.9); border-radius: 4px; background: rgba(0,0,0,.2); font-size: 8px; font-weight: 800; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.interactiveWrapper { cursor: ns-resize; touch-action: none; user-select: none; }
+.interactiveGlass { cursor: ns-resize; border-width: 3px; transition: box-shadow 160ms ease, border-color 160ms ease; }
+.interactiveWrapper:focus-visible .interactiveGlass { outline: 3px solid rgba(255,255,255,.92); outline-offset: 4px; box-shadow: 0 0 0 7px rgba(20,150,130,.26), inset 0 0 17px rgba(0,0,0,.22), 0 12px 30px rgba(0,0,0,.18); }
+.lavaGlass.interactiveGlass { box-shadow: inset 0 0 17px rgba(0,0,0,.32), 0 12px 30px rgba(0,0,0,.24), inset 6px 0 8px rgba(255,213,185,.16); }
+.dragHint { position: absolute; z-index: 3; left: 50%; top: 50%; display: grid; place-items: center; width: 23px; height: 23px; color: rgba(255,255,255,.84); border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(0,0,0,.13); font-size: 14px; opacity: .7; transform: translate(-50%,-50%); pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,.45); }
+@keyframes rise { 0% { transform: translateY(24px) scale(.65); opacity: 0; } 15% { opacity: .85; } 100% { transform: translateY(-90px) scale(1.05); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bubble { animation: none; } .liquid { transition: none; } }

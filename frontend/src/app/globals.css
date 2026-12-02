@@ -1,8 +1,11 @@
+@import "tailwindcss";
+
 @font-face {
   font-family: "TropicalFont";
   src: url("/fonts/PineappleDemo-3oGz.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
@@ -10,66 +13,70 @@
   src: url("/fonts/ZaiLava-axYeo.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
-
-@keyframes floatShip {
-  0%,
-  100% {
-    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(0);
-  }
-  50% {
-    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-4px);
-  }
-}
-
-.light {
-  --app-font: "TropicalFont", sans-serif;
-}
-
-.dark {
-  --app-font: "LavaFont", sans-serif;
-}
-
-@import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* { box-sizing: border-box; }
+html, body { width: 100%; min-height: 100%; margin: 0; }
+body { overflow-x: hidden; }
+button, input, textarea, select { font: inherit; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid rgba(255, 220, 130, 0.82); outline-offset: 3px; }
+::selection { color: #0b3940; background: #b7f0df; }
+
+/* =========================================
+   GLOBAL THEME-AWARE SCROLLBARS
+   ========================================= */
+
+:root {
+  --scroll-thumb: #3b927d;
+  --scroll-track: rgba(44, 115, 101, .12);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Lava theme */
+:root:has(.app.lava) {
+  --scroll-thumb: #d66b45;
+  --scroll-track: rgba(155, 57, 48, .18);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  width: 100%;
-  font-family: var(--app-font);
-  transition: font-family 0.2s ease;
-}
-
+/* Firefox */
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  max-width: 100%; /* !!!!!!!!!!!!!!!! */
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
 }
 
-html,
-body,
-#__next {
-  height: 100%;
-  width: 100%;
-  overflow-x: hidden;
+/* Chrome, Edge and other Chromium browsers */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+  border-radius: 20px;
+}
+
+*::-webkit-scrollbar-thumb {
+  min-height: 28px;
+  border: 2px solid transparent;
+  border-radius: 20px;
+  background: linear-gradient(
+    180deg,
+    var(--scroll-thumb),
+    color-mix(in srgb, var(--scroll-thumb), #172d28 22%)
+  );
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb);
+  background-clip: padding-box;
 }

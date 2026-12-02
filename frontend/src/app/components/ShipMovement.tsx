@@ -1,92 +1,69 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import styles from "./ShipMovement.module.css";
 
 type Props = {
   pathD: string;
-  totalLevels: number;
+  shiftStart: string;
+  shiftEnd: string;
+  closedAt: string | null;
   darkMode: boolean;
 };
 
-export default function ShipMovement({ pathD, totalLevels, darkMode }: Props) {
+type ShipPosition = { x: number; y: number; direction: number };
+
+export default function ShipMovement({ pathD, shiftStart, shiftEnd, closedAt, darkMode }: Props) {
   const pathRef = useRef<SVGPathElement>(null);
-
-  const [ship, setShip] = useState({
-    x: 0,
-    y: 0,
-    direction: 1, // 1 = right, -1 = left
-  });
-
-  // --- Time → progress (7 AM start) ---
-  const getProgress = () => {
-    const now = new Date();
-    const startHour = 7;
-    const endHour = startHour + totalLevels;
-
-    const current =
-      now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
-
-    const progress = (current - startHour) / (endHour - startHour);
-    return Math.max(0, Math.min(1, progress));
-  };
+  const [ship, setShip] = useState<ShipPosition>({ x: 0, y: 0, direction: 1 });
 
   useEffect(() => {
     const updateShip = () => {
-      if (!pathRef.current) return;
-
       const path = pathRef.current;
+      if (!path) return;
+
+      const start = new Date(shiftStart).getTime();
+      const end = new Date(shiftEnd).getTime();
+      const effectiveNow = closedAt ? new Date(closedAt).getTime() : Date.now();
+      const progress = Number.isFinite(start) && Number.isFinite(effectiveNow) && end > start
+        ? Math.max(0, Math.min(1, (effectiveNow - start) / (end - start)))
+        : 0;
+
       const length = path.getTotalLength();
-
-      const progress = getProgress();
       const point = path.getPointAtLength(progress * length);
-      const nextPoint = path.getPointAtLength(
-        Math.min(progress * length + 2, length),
-      );
+      const nextPoint = path.getPointAtLength(Math.min(progress * length + 2, length));
+      const direction = nextPoint.x >= point.x ? 1 : -1;
 
-      const dx = nextPoint.x - point.x;
-
-      const direction = Math.abs(dx) < 0.1 ? ship.direction : dx >= 0 ? 1 : -1;
-
-      setShip({
-        x: point.x,
-        y: point.y,
-        direction,
-      });
+      setShip({ x: point.x, y: point.y, direction });
     };
 
     updateShip();
-    const interval = setInterval(updateShip, 30000);
-    return () => clearInterval(interval);
-  }, []);
-
-  // --- Choose ship sprite based on darkMode ---
-  const shipSrc = darkMode
-    ? "../sprites/lava-ship.png"
-    : "../sprites/tropical-ship.png";
+    const interval = window.setInterval(updateShip, 30_000);
+    return () => window.clearInterval(interval);
+  }, [pathD, shiftStart, shiftEnd, closedAt]);
 
   return (
     <>
-      {/* Invisible path */}
-      <svg viewBox="0 0 1000 1600" style={{ display: "none" }}>
+      <svg className={styles.hiddenPath} viewBox="0 0 1000 1600" aria-hidden="true">
         <path ref={pathRef} d={pathD} />
       </svg>
-
-      {/* Ship */}
       <div
         className={styles.ship}
-        style={{
-          left: `${(ship.x / 1000) * 100}%`,
-          top: `${(ship.y / 1600) * 100}%`,
-        }}
+        style={{ left: `${(ship.x / 1000) * 100}%`, top: `${(ship.y / 1600) * 100}%` }}
+        aria-hidden="true"
       >
         <div
           className={styles.shipInner}
-          style={{
-            transform: `translate(-50%, -50%) scaleX(${ship.direction})`,
-          }}
+          style={{ transform: `translate(-50%, -50%) scaleX(${ship.direction})` }}
         >
-          <img src={shipSrc} alt="ship" />
+          <Image
+            src={darkMode ? "/sprites/lava-ship.png" : "/sprites/tropical-ship.png"}
+            alt=""
+            width={1024}
+            height={1024}
+            draggable={false}
+          />
         </div>
       </div>
     </>
