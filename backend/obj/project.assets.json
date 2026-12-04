@@ -572,32 +572,24 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\flora\\.nuget\\packages\\": {},
-    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+    "C:\\Users\\u1103117\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\flora\\Documents\\A4\\backend\\backend.csproj",
+      "projectUniqueName": "C:\\Users\\u1103117\\Documents\\A4\\backend\\backend.csproj",
       "projectName": "backend",
-      "projectPath": "C:\\Users\\flora\\Documents\\A4\\backend\\backend.csproj",
-      "packagesPath": "C:\\Users\\flora\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\flora\\Documents\\A4\\backend\\obj\\",
+      "projectPath": "C:\\Users\\u1103117\\Documents\\A4\\backend\\backend.csproj",
+      "packagesPath": "C:\\Users\\u1103117\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\u1103117\\Documents\\A4\\backend\\obj\\",
       "projectStyle": "PackageReference",
-      "fallbackFolders": [
-        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-      ],
       "configFilePaths": [
-        "C:\\Users\\flora\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        "C:\\Users\\u1103117\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
       ],
       "sources": {
-        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -656,7 +648,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.402/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Users\\u1103117\\scoop\\apps\\dotnet-sdk\\current\\sdk\\10.0.403/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
