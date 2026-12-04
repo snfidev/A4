@@ -34,9 +34,7 @@ export interface ShiftNote {
   muszeresz: string | null;
 }
 
-const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:5010"
-).replace(/\/$/, "");
+const API_BASE_URL = "https://a4-online.runasp.net";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
